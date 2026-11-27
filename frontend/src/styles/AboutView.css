@@ -1,0 +1,327 @@
+/* AboutView.css - Zenith v10.0 Elite Professional */
+.about-view {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+/* ── Elite Brand Hero ───────────────────────────────────── */
+.elite-hero-new {
+    padding: 8rem 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+}
+
+.hero-logo-box {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 40px;
+}
+
+.aura-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(0, 186, 242, 0.2), transparent 70%);
+    filter: blur(25px);
+    z-index: -1;
+}
+
+.brand-m-large {
+    filter: drop-shadow(0 0 20px rgba(0, 186, 242, 0.4));
+}
+
+.hero-main-title {
+    font-size: 5.5rem;
+    line-height: .9;
+    letter-spacing: -4px;
+    margin-bottom: 2rem;
+}
+
+.hero-main-title .thin {
+    font-weight: 200;
+    color: var(--text-muted);
+}
+
+.hero-main-title .bold {
+    font-weight: 950;
+    color: var(--text-bright);
+    margin-left: 1rem;
+}
+
+.zenith-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin: 0 auto;
+    padding: 10px 25px;
+    background: var(--panel-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+.pulse-dot-active {
+    width: 6px;
+    height: 6px;
+    background: #00f2ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00f2ff;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ── Capability Grid ────────────────────────────────────── */
+.capability-grid-premium {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.capability-card-zenith {
+    padding: 2.5rem 1.5rem;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s;
+}
+
+.capability-card-zenith:hover {
+    border-color: rgba(0, 186, 242, 0.3);
+}
+
+.card-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 2rem;
+    color: var(--primary);
+    opacity: 0.8;
+}
+
+.card-header-text {
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    color: var(--text-bright);
+}
+
+.card-detail {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* ── Terminal Console ───────────────────────────────────── */
+.terminal-uplink-container {
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.terminal-header {
+    background: var(--panel-bg);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.t-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.t-dot.red {
+    background: #ff5f56;
+}
+
+.t-dot.yellow {
+    background: #ffbd2e;
+}
+
+.t-dot.green {
+    background: #27c93f;
+}
+
+.terminal-title {
+    font-family: inherit;
+    font-size: 0.7rem;
+    color: #8b949e;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.terminal-content {
+    padding: 4rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.terminal-prompt {
+    color: #58a6ff;
+    margin-bottom: 1.2rem;
+}
+
+.terminal-response {
+    color: #d2a8ff;
+    margin-bottom: 4rem;
+    font-weight: 600;
+}
+
+.uplink-btn-premium {
+    padding: 1.2rem 3.5rem;
+    background: transparent;
+    border: 1px solid #58a6ff;
+    color: #58a6ff;
+    font-weight: 900;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.uplink-btn-premium:hover {
+    background: rgba(88, 166, 255, 0.1);
+    box-shadow: 0 0 30px rgba(88, 166, 255, 0.2);
+}
+
+/* ── Contact Modal ──────────────────────────────────────── */
+.contact-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(15px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-modal {
+    width: 600px;
+    padding: 4rem;
+    border-radius: 32px;
+    border: 2px solid var(--glass-border);
+    position: relative;
+    background: var(--glass);
+}
+
+.close-contact {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.contact-card-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.contact-details-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+.detail-icon {
+    color: var(--primary);
+    margin-top: 5px;
+}
+
+.detail-content label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+    font-weight: 900;
+}
+
+.detail-content p {
+    font-size: 1.3rem;
+    color: var(--text-bright);
+    font-weight: 700;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.zenith-footer {
+    text-align: center;
+    padding: 6rem 0 2rem;
+}
+
+.f-line {
+    width: 40px;
+    height: 2px;
+    background: rgba(0, 186, 242, 0.3);
+    margin: 0 auto 3rem;
+}
+
+.version-tag-elite {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.05);
+    margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+    .hero-main-title {
+        font-size: 3.5rem;
+    }
+
+    .capability-grid-premium {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .terminal-content {
+        padding: 2rem;
+    }
+
+    .contact-modal {
+        width: 90%;
+        padding: 2rem;
+    }
+}

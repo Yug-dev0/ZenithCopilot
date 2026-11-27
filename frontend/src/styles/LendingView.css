@@ -1,0 +1,296 @@
+.lending-view {
+    padding: 1rem;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.lending-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+    gap: 2rem;
+}
+
+.header-left h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.25rem;
+}
+
+.header-sub {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.lending-stats {
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-md);
+}
+
+.quick-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.stat-val.highlight {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+/* Stats Row */
+.lending-stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Reusing stat-card classes from Inventory for consistency */
+.stat-card {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--grad-1);
+    color: var(--primary);
+}
+
+.stat-card.warning .stat-icon {
+    background: color-mix(in srgb, var(--error), transparent 90%);
+    color: var(--error);
+}
+
+.stat-info .stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--secondary);
+}
+
+.stat-info .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Search Controls */
+.search-controls {
+    margin-bottom: 2.5rem;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-radius: var(--radius-md);
+}
+
+.search-controls input {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    width: 100%;
+    font-size: 1rem;
+    outline: none;
+}
+
+.search-icon {
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+/* Records Grid */
+.records-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.record-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.card-top {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.user-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--grad-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+}
+
+.user-info h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+.last-tx {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+}
+
+.card-amount {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 14px;
+    border: 1px dashed var(--glass-border);
+}
+
+.card-amount .label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.card-amount .value {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--error);
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--primary);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.pay-btn:hover {
+    background: var(--primary);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--primary), transparent 60%);
+}
+
+[data-theme='sunset'] .pay-btn,
+[data-theme='royal'] .pay-btn,
+[data-theme='dark'] .pay-btn {
+    background: var(--primary);
+    color: #000000 !important;
+}
+
+/* Modal Settlement specifics */
+.settlement-preview {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: var(--grad-1);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.outstanding-pill {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.4rem 1rem;
+    background: var(--bg);
+    border-radius: 20px;
+    color: #ef4444;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.input-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(239, 68, 68, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+[data-theme='sunset'] .input-hint,
+[data-theme='royal'] .input-hint,
+[data-theme='midnight'] .input-hint,
+[data-theme='dark'] .input-hint {
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-muted);
+    border-color: var(--glass-border);
+}
+
+.loading-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 4rem;
+    color: var(--text-muted);
+}
+
+.empty-state {
+    padding: 4rem;
+    text-align: center;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.col-span-all {
+    grid-column: 1 / -1;
+}
+
+[data-theme='sunset'] .card-amount,
+[data-theme='royal'] .card-amount,
+[data-theme='midnight'] .card-amount,
+[data-theme='dark'] .card-amount {
+    background: var(--panel-bg);
+}
+
+[data-theme='sunset'] .outstanding-pill,
+[data-theme='royal'] .outstanding-pill,
+[data-theme='midnight'] .outstanding-pill,
+[data-theme='dark'] .outstanding-pill {
+    background: var(--bg-secondary);
+    color: var(--error);
+}

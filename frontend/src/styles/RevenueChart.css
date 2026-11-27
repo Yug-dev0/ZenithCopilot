@@ -1,0 +1,302 @@
+/* RevenueChart.css */
+
+.chart-container {
+    padding: 2rem;
+    margin-bottom: 2rem;
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-radius: 24px !important;
+    border: 1.5px solid var(--glass-border) !important;
+    box-shadow: var(--shadow-soft) !important;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Subtle top-accent stripe */
+.chart-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #8b5cf6, #a855f7, #f43f5e, #8b5cf6);
+    background-size: 200% 100%;
+    animation: accentShift 6s linear infinite;
+}
+
+@keyframes accentShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+/* ── Header ─────────────────────────────── */
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.chart-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.chart-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.chart-title-group h3 {
+    margin: 0 0 0.2rem;
+    color: var(--secondary);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.chart-subtitle {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.chart-filter {
+    padding: 0.55rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--glass-border);
+    font-size: 0.82rem;
+    outline: none;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-main);
+    background: var(--bg);
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.chart-filter:focus {
+    border-color: var(--primary);
+    background: var(--bg-secondary);
+}
+
+/* ── Stats Row ───────────────────────────── */
+.chart-stats {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.8rem;
+    padding: 1rem 1.4rem;
+    background: var(--glass);
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+}
+
+.chart-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.stat-num {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--secondary);
+    letter-spacing: -0.5px;
+}
+
+.stat-badge {
+    font-size: 0.95rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.stat-badge.up {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.stat-badge.down {
+    background: rgba(244, 63, 94, 0.14);
+    color: #f43f5e;
+    border: 1px solid rgba(244, 63, 94, 0.25);
+}
+
+.stat-badge.neutral {
+    background: rgba(168, 85, 247, 0.14);
+    color: #d0bcff;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    font-size: 0.78rem;
+}
+
+.chart-stat-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--glass-border);
+    flex-shrink: 0;
+}
+
+/* ── Tooltip ─────────────────────────────── */
+.chart-tooltip {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border-radius: 14px;
+    padding: 0.9rem 1.2rem;
+    box-shadow: var(--shadow-bold);
+    border: 1px solid var(--glass-border);
+    min-width: 130px;
+}
+
+.tooltip-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin: 0 0 0.4rem;
+}
+
+.tooltip-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin: 0 0 0.3rem;
+    letter-spacing: -0.5px;
+}
+
+.tooltip-diff {
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.tooltip-diff.pos {
+    color: #16a34a;
+}
+
+.tooltip-diff.neg {
+    color: #dc2626;
+}
+
+/* ── Legend ─────────────────────────────── */
+.chart-legend {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.legend-dot {
+    width: 20px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+.legend-item.current .legend-dot {
+    background: #a855f7;
+}
+
+.legend-item.prev .legend-dot {
+    background: repeating-linear-gradient(to right,
+            #f43f5e 0px, #f43f5e 5px,
+            transparent 5px, transparent 9px);
+}
+
+/* ── Live badge ──────────────────────────────────────────── */
+.chart-live-badge {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #15803d;
+    background: #dcfce7;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: 0.2px;
+}
+
+/* ── Empty state ─────────────────────────────────────────── */
+.chart-empty {
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.chart-empty span {
+    font-size: 2.5rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.chart-empty p {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ── Neutral badge ───────────────────────────────────────── */
+.stat-badge.neutral {
+    background: rgba(168, 85, 247, 0.14);
+    color: #d0bcff;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    font-size: 0.78rem;
+}
+
+/* ── Prev tooltip line ───────────────────────────────────── */
+.tooltip-prev {
+    font-size: 0.8rem;
+    color: #764ba2;
+    font-weight: 600;
+    margin: 0;
+    margin-top: 2px;
+}

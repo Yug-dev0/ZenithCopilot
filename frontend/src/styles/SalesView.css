@@ -1,0 +1,381 @@
+/* ───────────────────────────────────────────────
+   SALES VIEW - ROOT
+─────────────────────────────────────────────── */
+.sales-view {
+    padding: 0.5rem 0;
+}
+
+/* ───────────────────────────────────────────────
+   HEADER
+─────────────────────────────────────────────── */
+.sales-view .view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.sales-view .view-header h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin: 0;
+    color: var(--secondary);
+}
+
+.sales-view .view-header .header-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin: 0.3rem 0 0;
+}
+
+/* ───────────────────────────────────────────────
+   TODAY STAT BADGE
+─────────────────────────────────────────────── */
+.sales-today-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 1.4rem;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    font-weight: 700;
+    color: var(--secondary);
+    font-size: 0.92rem;
+    white-space: nowrap;
+    box-shadow: var(--shadow-soft);
+}
+
+.sales-today-badge .badge-amount {
+    color: var(--primary);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+/* ───────────────────────────────────────────────
+   TWO-COLUMN LAYOUT
+─────────────────────────────────────────────── */
+.sales-layout {
+    display: grid;
+    grid-template-columns: 1fr 370px;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* ───────────────────────────────────────────────
+   RECENT TRANSACTIONS PANEL
+─────────────────────────────────────────────── */
+.recent-transactions {
+    padding: 2rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.8rem;
+}
+
+.list-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    color: var(--text-muted);
+}
+
+.transaction-count-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: rgba(0, 186, 242, 0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+/* ───────────────────────────────────────────────
+   TRANSACTION LIST
+─────────────────────────────────────────────── */
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.transaction-item:hover {
+    background: rgba(0, 186, 242, 0.04);
+    border-color: rgba(0, 186, 242, 0.1);
+}
+
+.t-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0, 186, 242, 0.12), rgba(0, 46, 110, 0.06));
+    border: 1px solid rgba(0, 186, 242, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+.t-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.t-product {
+    font-weight: 700;
+    color: var(--secondary);
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.t-date {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 500;
+}
+
+.t-amount {
+    font-weight: 800;
+    color: var(--secondary);
+    font-size: 1.05rem;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+
+/* ───────────────────────────────────────────────
+   EMPTY STATE
+─────────────────────────────────────────────── */
+.empty-state {
+    height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    text-align: center;
+    gap: 0.75rem;
+}
+
+.empty-state .empty-icon {
+    opacity: 0.25;
+}
+
+.empty-state p {
+    font-weight: 700;
+    color: var(--secondary);
+    font-size: 1rem;
+    margin: 0;
+}
+
+.empty-state .hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ───────────────────────────────────────────────
+   SIDEBAR
+─────────────────────────────────────────────── */
+.sales-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ───────────────────────────────────────────────
+   AI SALES TIP CARD - Premium Redesign
+─────────────────────────────────────────────── */
+.ai-tip-card {
+    padding: 2rem;
+    border-radius: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ai-tip-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 186, 242, 0.05) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.ai-tip-card.loading {
+    opacity: 0.8;
+}
+
+.tip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+}
+
+.tip-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0;
+    color: var(--primary);
+}
+
+.sparkle-icon {
+    color: var(--primary);
+    filter: drop-shadow(0 0 5px rgba(0, 186, 242, 0.5));
+}
+
+.refresh-tip-btn {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.refresh-tip-btn:hover:not(:disabled) {
+    background: var(--primary);
+    color: white;
+    transform: rotate(180deg);
+}
+
+.refresh-tip-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tip-content {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    line-height: 1.7;
+    margin: 0 0 1.5rem;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.ai-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 4px 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Loading States */
+.tip-loading-state {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.pulse-skeleton {
+    height: 1rem;
+    background: var(--glass);
+    border-radius: 4px;
+    width: 100%;
+    animation: skeleton-pulse 1.5s infinite ease-in-out;
+}
+
+.pulse-skeleton.short {
+    width: 60%;
+}
+
+@keyframes skeleton-pulse {
+    0% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
