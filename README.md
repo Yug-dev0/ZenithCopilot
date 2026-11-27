@@ -53,7 +53,7 @@
     </td>
     <td width="50%" align="center">
       <b>📊 Zenith Core Dashboard &amp; Live POS Billing</b><br /><br />
-      <img src="docs/assets/dashboard_preview.jpg" alt="Zenith Copilot 3.0 Dashboard" width="100%">
+      <img src="docs/assets/dashboard_preview.png" alt="Zenith Copilot 3.0 Dashboard" width="100%">
     </td>
   </tr>
 </table>
